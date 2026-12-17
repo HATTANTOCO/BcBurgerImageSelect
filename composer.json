@@ -1,0 +1,20 @@
+{
+    "name": "hattantoco/bc-burger-image-select",
+    "description": "BurgerEditor画像選択ダイアログのリスト表示・ソート・件数変更拡張プラグイン for baserCMS 5",
+    "type": "basercms-plugin",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "HATTA",
+            "homepage": "https://hattantoco.com"
+        }
+    ],
+    "require": {
+        "php": ">=8.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "BcBurgerImageSelect\\": "src/"
+        }
+    }
+}

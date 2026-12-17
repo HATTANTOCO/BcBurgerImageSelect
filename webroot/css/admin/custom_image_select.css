@@ -1,0 +1,267 @@
+@charset "UTF-8";
+/**
+ * custom_image_select.css
+ *
+ * BurgerEditor画像選択ダイアログのツールバーおよびリスト表示用ベーススタイル
+ *
+ * @package    BcBurgerImageSelect
+ * @subpackage webroot/css/admin
+ * @author     HATTA <https://hattantoco.com>
+ * @license    MIT License
+ * @link       https://github.com/HATTANTOCO
+ */
+
+/* タイル表示・リスト表示共通：ツールバー・ヘッダー・一覧・ページネーションの4要素のみ横スクロール */
+.bge-img-scroll-wrap {
+    width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+}
+
+.bge-img-scroll-wrap > * {
+    min-width: 900px !important;
+    max-width: none !important;
+    box-sizing: border-box !important;
+    margin-bottom: 12px !important;
+}
+
+/* ツールバー（表示切替・並び順） */
+.bge-img-toolbar {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 16px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    margin: 8px 0 !important;
+    padding: 12px !important;
+    border: 1px solid #e2e2e2 !important;
+    border-radius: 3px !important;
+    font-size: 1.3rem !important;
+}
+
+.bge-img-toolbar__group {
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+}
+
+.bge-img-toolbar__group[hidden] {
+    display: none !important;
+}
+
+.bge-img-toolbar__group label {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    margin: 0 !important;
+}
+
+/* ツールバー内のプルダウン（smボタンと高さ・サイズ調整） */
+.ui-widget .bge-img-toolbar .bca-select__select,
+.bge-img-toolbar .bca-select__select {
+    height: 28px !important;
+    min-height: 28px !important;
+    padding: 2px 24px 2px 8px !important;
+    font-size: 1.2rem !important;
+    line-height: 1.4 !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+}
+
+/* タイル / リスト切替ボタン */
+.ui-widget .bge-img-toolbar .bca-btn.bge-img-view-btn.is-active,
+.bge-img-toolbar .bca-btn.bge-img-view-btn.is-active {
+    background: #9dd525 !important;
+    background-color: #9dd525 !important;
+    border-color: #9dd525 !important;
+    color: #ffffff !important;
+    font-weight: bold !important;
+}
+
+/* リスト表示モード：ヘッダー行（BcAdminThird .bca-table-listup__thead 準拠） */
+.bge-img-list-header {
+    display: grid !important;
+    grid-template-columns: 56px 72px minmax(320px, 1fr) 160px 100px !important;
+    align-items: center !important;
+    gap: 12px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 12px !important;
+    background-color: #eeeeea !important;
+    color: #424f44 !important;
+    font-weight: bold !important;
+    font-size: 1.2rem !important;
+    text-align: left !important;
+}
+
+.bge-img-list-header[hidden] {
+    display: none !important;
+}
+
+.bge-img-list-header > div {
+    display: block !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: #424f44 !important;
+    text-align: left !important;
+}
+
+.bge-img-list-header [data-sort-key] {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    color: #424f44 !important;
+    cursor: pointer !important;
+    user-select: none;
+}
+
+.bge-img-list-header [data-sort-key]:hover {
+    color: #424f44 !important;
+    text-decoration: underline !important;
+}
+
+.bge-img-list-header [data-sort-key]::before {
+    content: "\f0d8" !important;
+    font-family: "Font Awesome 6 Free", "Font Awesome 5 Free", FontAwesome !important;
+    font-weight: 900 !important;
+    font-style: normal !important;
+    color: #424f44 !important;
+}
+
+.bge-img-list-header [data-sort-key].is-desc::before {
+    content: "\f0d7" !important;
+}
+
+/* リスト表示モード：一覧行レイアウト調整 */
+.image-select-area.is-list-view {
+    padding: 0 !important;
+    box-sizing: border-box !important;
+}
+
+.image-select-area.is-list-view [data-bge-page] {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0 !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.image-select-area.is-list-view .bg-upload-file {
+    display: grid !important;
+    grid-template-columns: 56px 1fr !important;
+    align-items: center !important;
+    gap: 12px !important;
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 8px 12px !important;
+    border: none !important;
+    border-bottom: 1px solid #e2e2e2 !important;
+    border-radius: 0 !important;
+    box-sizing: border-box !important;
+    text-align: left !important;
+    cursor: pointer !important;
+}
+
+.image-select-area.is-list-view .bg-upload-file:hover {
+    background-color: #f4f9f1 !important;
+}
+
+/* 選択中の行ハイライト（:hover より後に記述し、クリック直後から即座に色を反映させる） */
+.image-select-area.is-list-view .bg-upload-file.selected,
+.image-select-area.is-list-view .bg-upload-file.selected:hover{
+    background-color: #ffd985 !important;
+}
+
+/* サムネイル表示領域 */
+.image-select-area.is-list-view .bg-upload-file .file-box {
+    width: 48px !important;
+    height: 36px !important;
+    margin: 0 !important;
+    background-size: contain !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    border: 1px solid #dcdfe4 !important;
+    background-color: #fff !important;
+}
+
+/* メタ情報（ID・名称・更新日時・ファイルサイズ） */
+.image-select-area.is-list-view .bg-upload-file .file-info {
+    display: grid !important;
+    grid-template-columns: 72px minmax(320px, 1fr) 160px 100px !important;
+    align-items: center !important;
+    gap: 12px !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    text-align: left !important;
+    font-size: 1.2rem !important;
+}
+
+.image-select-area.is-list-view .bg-upload-file .file-info p {
+    margin: 0 !important;
+    padding: 0 !important;
+    text-align: left !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+}
+
+.image-select-area .bg-upload-file .file-info p {
+    margin: 0 !important;
+}
+
+/* リスト表示モード時：行内の項目ラベル（.file-info__label）のみ非表示にする */
+.image-select-area.is-list-view .bg-upload-file .file-info__label {
+    display: none !important;
+}
+
+/* 一覧下部の表示件数ナビゲーション（横スクロール枠の外側に固定配置） */
+.bge-img-scroll-wrap + .bca-list-num {
+    margin-top: 16px !important;
+    margin-bottom: 12px !important;
+}
+
+.bge-img-scroll-wrap + .bca-list-num .bca-list-num__title {
+    padding-right: 0.5rem !important;
+}
+
+.ui-widget .bge-img-scroll-wrap + .bca-list-num .bca-list-num__data a,
+.bge-img-scroll-wrap + .bca-list-num .bca-list-num__data a {
+    color: #629e45 !important;
+    cursor: pointer !important;
+}
+
+.ui-widget .bge-img-scroll-wrap + .bca-list-num .bca-list-num__data a:hover,
+.bge-img-scroll-wrap + .bca-list-num .bca-list-num__data a:hover {
+    color: #4b7a34 !important;
+    text-decoration: none !important;
+}
+
+.ui-widget .bge-img-scroll-wrap + .bca-list-num .bca-list-num__data span.current,
+.bge-img-scroll-wrap + .bca-list-num .bca-list-num__data span.current {
+    color: #424f44 !important;
+    font-weight: bold !important;
+    text-decoration: none !important;
+}
+
+.ui-widget .bge-img-scroll-wrap + .bca-list-num .bca-list-num__data,
+.ui-dialog .bge-img-scroll-wrap + .bca-list-num dd {
+    border-bottom: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+/* 任意オプション：画像選択ダイアログ上に BcBurgerEditor 編集エリア（.edit-inner: z-index 20000）の吹き出しが被る場合は以下のコメントを解除 */
+/*
+body .ui-widget-overlay.ui-front {
+    z-index: 20000 !important;
+}
+
+body .ui-dialog.ui-front:has(.image-select-area) {
+    z-index: 20001 !important;
+}
+*/

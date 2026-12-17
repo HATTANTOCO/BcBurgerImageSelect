@@ -1,0 +1,6 @@
+1.0.0
+
+// Release Notes //
+
+[2026-12-18]  BcBurgerImageSelect-1.0.0
+- 初版リリース
