@@ -27,9 +27,8 @@
 
 /* 画像一覧エリアの縦スクロール制限（リスト表示で約8行分を確保） */
 .bge-img-scroll-wrap > .image-select-area {
-    max-height: 425px !important;
+    max-height: 423px !important;
     overflow-y: auto !important;
-    border-bottom: 1px solid #e2e2e2 !important;
 }
 
 /* 縦幅が狭いPC画面でもダイアログが画面外へはみ出すのを防止 */
