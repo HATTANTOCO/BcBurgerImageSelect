@@ -25,6 +25,19 @@
     margin-bottom: 12px !important;
 }
 
+/* 画像一覧エリアの縦スクロール制限（リスト表示で約8行分を確保） */
+.bge-img-scroll-wrap > .image-select-area {
+    max-height: 425px !important;
+    overflow-y: auto !important;
+    border-bottom: 1px solid #e2e2e2 !important;
+}
+
+/* 縦幅が狭いPC画面でもダイアログが画面外へはみ出すのを防止 */
+.ui-dialog:has(.image-select-area) .ui-dialog-content {
+    max-height: calc(100vh - 180px) !important;
+    overflow-y: auto !important;
+}
+
 /* ツールバー（表示切替・並び順） */
 .bge-img-toolbar {
     display: flex !important;
@@ -172,7 +185,7 @@
 
 /* 選択中の行ハイライト（:hover より後に記述し、クリック直後から即座に色を反映させる） */
 .image-select-area.is-list-view .bg-upload-file.selected,
-.image-select-area.is-list-view .bg-upload-file.selected:hover{
+.image-select-area.is-list-view .bg-upload-file.selected:hover {
     background-color: #ffd985 !important;
 }
 
