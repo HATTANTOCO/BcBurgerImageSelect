@@ -19,7 +19,7 @@
 }
 
 .bge-img-scroll-wrap > * {
-    min-width: 900px !important;
+    min-width: 700px !important;
     max-width: none !important;
     box-sizing: border-box !important;
     margin-bottom: 12px !important;
@@ -75,7 +75,6 @@
     height: 28px !important;
     min-height: 28px !important;
     padding: 2px 24px 2px 8px !important;
-    font-size: 1.2rem !important;
     line-height: 1.4 !important;
     box-sizing: border-box !important;
     margin: 0 !important;
@@ -94,7 +93,7 @@
 /* リスト表示モード：ヘッダー行（BcAdminThird .bca-table-listup__thead 準拠） */
 .bge-img-list-header {
     display: grid !important;
-    grid-template-columns: 56px 72px minmax(320px, 1fr) 160px 100px !important;
+    grid-template-columns: 56px 60px minmax(252px, 1fr) 160px 100px !important;
     align-items: center !important;
     gap: 12px !important;
     width: 100% !important;
@@ -103,7 +102,7 @@
     background-color: #eeeeea !important;
     color: #424f44 !important;
     font-weight: bold !important;
-    font-size: 1.2rem !important;
+    font-size: 1.4rem !important;
     text-align: left !important;
 }
 
@@ -137,7 +136,7 @@
 .bge-img-list-header [data-sort-key]::before {
     content: "\f0d8" !important;
     font-family: "Font Awesome 6 Free", "Font Awesome 5 Free", FontAwesome !important;
-    font-weight: 900 !important;
+    font-weight: 700 !important;
     font-style: normal !important;
     color: #424f44 !important;
 }
@@ -203,14 +202,14 @@
 /* メタ情報（ID・名称・更新日時・ファイルサイズ） */
 .image-select-area.is-list-view .bg-upload-file .file-info {
     display: grid !important;
-    grid-template-columns: 72px minmax(320px, 1fr) 160px 100px !important;
+    grid-template-columns: 60px minmax(252px, 1fr) 160px 100px !important;
     align-items: center !important;
     gap: 12px !important;
     width: 100% !important;
     margin: 0 !important;
     padding: 0 !important;
     text-align: left !important;
-    font-size: 1.2rem !important;
+    font-size: 1.4rem !important;
 }
 
 .image-select-area.is-list-view .bg-upload-file .file-info p {
@@ -268,7 +267,6 @@
 }
 
 /* 任意オプション：画像選択ダイアログ上に BcBurgerEditor 編集エリア（.edit-inner: z-index 20000）の吹き出しが被る場合は以下のコメントを解除 */
-/*
 body .ui-widget-overlay.ui-front {
     z-index: 20000 !important;
 }
@@ -276,4 +274,3 @@ body .ui-widget-overlay.ui-front {
 body .ui-dialog.ui-front:has(.image-select-area) {
     z-index: 20001 !important;
 }
-*/
